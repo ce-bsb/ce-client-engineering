@@ -289,17 +289,6 @@ body.on-blue .dot.active::after { background: var(--white); box-shadow: 0 0 .5re
 .pillar h3 { margin-top: var(--u-1); font-size: var(--text-24); font-weight: 400; line-height: 1.2; letter-spacing: -.01em; }
 .pillar p { color: var(--text-secondary); line-height: 1.5; }
 
-/* ── 03 · O que esperar ───────────────────────────────────────────────── */
-.card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--u-5); }
-.card { position: relative; display: flex; flex-direction: column; gap: var(--u-2); min-height: 26rem; padding: 2.25rem; background: var(--white); border: var(--hairline) solid var(--border-subtle); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; }
-.card::after { content: ''; position: absolute; inset: auto 0 0; height: .1875rem; background: linear-gradient(90deg, var(--blue-60), var(--cyan-40)); transform: scaleX(0); transform-origin: left; transition: transform 400ms var(--ease-expressive); }
-.card__top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: auto; padding-bottom: var(--u-5); }
-.card__index { font: 300 var(--text-32)/1 var(--font-sans); color: var(--gray-30); letter-spacing: -.02em; }
-.card h3 { margin-bottom: var(--u-1); font-size: var(--text-20); }
-.card p { color: var(--text-secondary); line-height: 1.5; }
-.card--featured p { color: var(--blue-20); }
-.card--featured .card__index { color: var(--on-blue-40); }
-
 /* ── 04 · Time ────────────────────────────────────────────────────────── */
 .team-lead { display: flex; flex-direction: column; justify-content: space-between; gap: var(--u-6); padding: var(--u-8); }
 .team-lead__art { position: absolute; right: -3rem; bottom: -3rem; z-index: -1; width: 18rem; height: 18rem; color: var(--blue-50); opacity: .4; }
@@ -404,7 +393,7 @@ body.on-blue .dot.active::after { background: var(--white); box-shadow: 0 0 .5re
 .contact-lines .icon { color: var(--cyan-30); }
 
 /* ── Blue tiles: one surface, three IBM pattern variants ─────────────────
-   Declared after the components so the blue surface wins over .card/.step. */
+   Declared after the components so the blue surface wins over .step. */
 .blue-tile { position: relative; overflow: hidden; isolation: isolate; color: var(--white); background: var(--surface-blue); border-color: transparent; border-radius: var(--radius-lg); box-shadow: var(--shadow-blue); }
 .blue-tile::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-radial-gradient(circle at 100% 0%, transparent 0, transparent calc(var(--u-5) - var(--hairline)), var(--on-blue-16) var(--u-5), transparent calc(var(--u-5) + var(--hairline))); -webkit-mask-image: radial-gradient(22rem 18rem at 100% 0%, var(--gray-100) 0%, transparent 100%); mask-image: radial-gradient(22rem 18rem at 100% 0%, var(--gray-100) 0%, transparent 100%); }
 .blue-tile.pat-stripes::before { background: repeating-linear-gradient(to bottom, var(--on-blue-16) 0 .1875rem, transparent .1875rem .5rem); -webkit-mask-image: linear-gradient(215deg, var(--gray-100) 0%, transparent 55%); mask-image: linear-gradient(215deg, var(--gray-100) 0%, transparent 55%); }
@@ -427,8 +416,8 @@ body.on-blue .dot.active::after { background: var(--white); box-shadow: 0 0 .5re
   .slide-body > *, .cover > *, .closing > * { grid-column: 1 / -1; }
   .mosaic { position: static; order: -1; --tile: 1.5rem; margin-bottom: var(--u-2); }
   .orbit { max-width: 24rem; }
-  .card-grid, .people--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card, .step { min-height: 0; }
+  .people--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step { min-height: 0; }
   .method, .roadmap { grid-template-columns: minmax(0, 1fr); }
   .method > .flow-arrow, .roadmap > .flow-arrow { justify-self: center; margin-top: 0; rotate: 90deg; }
   .pillar { grid-template-columns: auto minmax(0, 1fr); }
@@ -439,7 +428,7 @@ body.on-blue .dot.active::after { background: var(--white); box-shadow: 0 0 .5re
   .cover h1, .slide h2.closing-title { font-size: var(--text-54); }
   .slide h2 { font-size: var(--text-32); }
   .presenter { min-width: 0; width: 100%; }
-  .card-grid, .people--4, .people--2, .method-split, .activity-cols, .activity-list--2col { grid-template-columns: minmax(0, 1fr); }
+  .people--4, .people--2, .method-split, .activity-cols, .activity-list--2col { grid-template-columns: minmax(0, 1fr); }
   .activity-cols { row-gap: var(--u-5); }
 }
 /* Touch screens: full 44px targets in the dock. */
@@ -490,16 +479,15 @@ body.on-blue .dot.active::after { background: var(--white); box-shadow: 0 0 .5re
   .progress-track span { position: relative; overflow: hidden; }
   .progress-track span::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--on-blue-40), transparent); animation: shine 2.8s ease-in-out infinite; }
 
-  :is(.card, .pillar, .person, .step, .method-phase) { transition: translate 280ms var(--ease), box-shadow 280ms var(--ease), border-color 280ms var(--ease); }
+  :is(.pillar, .person, .step, .method-phase) { transition: translate 280ms var(--ease), box-shadow 280ms var(--ease), border-color 280ms var(--ease); }
   .nav-arrow svg { transition: transform 160ms var(--ease); }
   .nav-arrow--next:hover:not(:disabled) svg { transform: translateX(.125rem); }
   .nav-arrow--prev:hover:not(:disabled) svg { transform: translateX(-.125rem); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  :is(.card, .pillar, .person, .step, .method-phase):hover { translate: 0 calc(var(--u-1) * -1); box-shadow: var(--shadow-md); border-color: var(--blue-30); }
-  .blue-tile:is(.card, .step):hover { border-color: transparent; box-shadow: 0 1.75rem 3rem -1rem var(--glow-blue); }
-  .card:hover::after { transform: scaleX(1); }
-  :is(.card, .pillar, .step):hover .picto-badge .picto, .method-phase:hover .method-phase__head .picto { animation: wiggle 700ms var(--ease-expressive); }
+  :is(.pillar, .person, .step, .method-phase):hover { translate: 0 calc(var(--u-1) * -1); box-shadow: var(--shadow-md); border-color: var(--blue-30); }
+  .blue-tile.step:hover { border-color: transparent; box-shadow: 0 1.75rem 3rem -1rem var(--glow-blue); }
+  :is(.pillar, .step):hover .picto-badge .picto, .method-phase:hover .method-phase__head .picto { animation: wiggle 700ms var(--ease-expressive); }
   .person:hover .avatar { scale: 1.06; box-shadow: 0 0 0 .1875rem var(--white), 0 0 0 .3125rem var(--cyan-40); }
   .chips li:hover { translate: .25rem 0; border-color: var(--blue-40); }
   .activity-list li:hover > span { background: var(--blue-60); color: var(--white); }

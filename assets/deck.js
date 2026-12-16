@@ -22,8 +22,8 @@ class Deck {
       slide.setAttribute('aria-roledescription', 'slide');
       slide.querySelectorAll('.mosaic > i').forEach((tile, k) => tile.style.setProperty('--k', k));
       // Containers whose children reveal one by one (the container itself does not animate).
-      const groups = '.pillars, .card-grid, .team-groups, .people, .method, .roadmap, .cover-copy, .closing-copy';
-      const candidates = [...slide.querySelectorAll('.slide-head, .slide-body > *, .cover-copy > *, .orbit, .closing-copy > *, .contact-card, .pillars > *, .card-grid > *, .team-groups > .team-group > .label, .people > *, .method > *, .roadmap > *')]
+      const groups = '.pillars, .team-groups, .people, .method, .roadmap, .cover-copy, .closing-copy';
+      const candidates = [...slide.querySelectorAll('.slide-head, .slide-body > *, .cover-copy > *, .orbit, .closing-copy > *, .contact-card, .pillars > *, .team-groups > .team-group > .label, .people > *, .method > *, .roadmap > *')]
         .filter(element => !element.matches(groups));
       candidates.filter(element => !candidates.some(parent => parent !== element && parent.contains(element)))
         .forEach((element, order) => {
